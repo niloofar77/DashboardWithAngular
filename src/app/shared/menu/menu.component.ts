@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../features/auth/services/auth.service';
 
@@ -10,10 +10,10 @@ import { AuthService } from '../../../features/auth/services/auth.service';
   styleUrls: ['./menu.component.css']
 })
 export class MenuComponent {
-  @Input() isOpen: boolean = false;
-  @Input() username: string = 'کاربر';
-  @Input() role: string | null = null;
-  @Output() toggleMenuEvent = new EventEmitter<void>();
+  readonly isOpen = input<boolean>(false);
+  readonly username = input<string>('کاربر');
+  readonly role = input<string | null>(null);
+  readonly toggleMenuEvent = output<void>();
 
   constructor(private authService: AuthService) {}
 

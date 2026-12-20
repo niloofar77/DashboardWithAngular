@@ -22,6 +22,13 @@ interface QuickNavItem {
   route: string;
 }
 
+interface LanguageOption {
+  code: 'fa' | 'en' | 'ar' | 'de';
+  short: string;
+  label: string;
+  dir: 'rtl' | 'ltr';
+}
+
 @Component({
   selector: 'app-main-layout',
   templateUrl: './main.html',
@@ -54,6 +61,7 @@ export class MainLayoutComponent implements OnInit {
   avatarUrl: string = 'assets/images/avatar2.jpg';
   notificationsCount: number = 3;
   open = false;
+  isLangOpen = false;
   selectedLang: string = 'fa';
   role: string | null = null;
 
@@ -64,11 +72,22 @@ export class MainLayoutComponent implements OnInit {
   searchQuery: string = '';
   isSearchFocused: boolean = false;
 
+  readonly languages: LanguageOption[] = [
+    { code: 'fa', short: 'FA', label: 'فارسی', dir: 'rtl' },
+    { code: 'en', short: 'EN', label: 'English', dir: 'ltr' },
+    { code: 'ar', short: 'AR', label: 'العربية', dir: 'rtl' },
+    { code: 'de', short: 'DE', label: 'Deutsch', dir: 'ltr' }
+  ];
+
   readonly quickNavItems: QuickNavItem[] = [
     { labelFa: 'داشبورد و نمودارها', labelEn: 'Dashboard & Charts', descFa: 'نمای کلی شاخص‌ها و تحلیل‌ها', route: '/dashboard' },
     { labelFa: 'مدیریت کاربران', labelEn: 'Users Management', descFa: 'لیست، جستجو و مدیریت کاربران', route: '/users' },
     { labelFa: 'تنظیمات حساب', labelEn: 'Account Settings', descFa: 'ویرایش پروفایل و ترجیحات', route: '/settings' }
   ];
+
+  get currentLanguage(): LanguageOption {
+    return this.languages.find(l => l.code === this.selectedLang) || this.languages[0];
+  }
 
   get filteredNavItems(): QuickNavItem[] {
     const q = this.searchQuery.trim().toLowerCase();
@@ -90,9 +109,9 @@ export class MainLayoutComponent implements OnInit {
       }
     });
     const savedLang = localStorage.getItem('lang') || 'fa';
-    this.selectedLang = savedLang;
-    this.applyDirection(savedLang);
-    this.langService.load(savedLang).subscribe();
+    this.selectedLang = this.languages.some(l => l.code === savedLang) ? savedLang : 'fa';
+    this.applyDirection(this.selectedLang);
+    this.langService.load(this.selectedLang).subscribe();
   }
 
   @HostListener('document:keydown', ['$event'])
@@ -104,6 +123,7 @@ export class MainLayoutComponent implements OnInit {
     } else if (event.key === 'Escape') {
       this.open = false;
       this.isMenuOpen = false;
+      this.isLangOpen = false;
       this.isSearchFocused = false;
       this.quickSearchInput?.nativeElement.blur();
     }
@@ -116,6 +136,7 @@ export class MainLayoutComponent implements OnInit {
     if (!target.closest('[data-header-popover]')) {
       this.open = false;
       this.isMenuOpen = false;
+      this.isLangOpen = false;
     }
     if (!target.closest('[data-header-search]')) {
       this.isSearchFocused = false;
@@ -128,7 +149,14 @@ export class MainLayoutComponent implements OnInit {
 
   toggleMenu() {
     this.open = false;
+    this.isLangOpen = false;
     this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  toggleLangMenu() {
+    this.open = false;
+    this.isMenuOpen = false;
+    this.isLangOpen = !this.isLangOpen;
   }
 
   decodeUsername() {
@@ -137,13 +165,8 @@ export class MainLayoutComponent implements OnInit {
     this.username = decoded?.username || 'کاربر';
   }
 
-  changeLang(event: Event) {
-    const selectElement = event.target as HTMLSelectElement | null;
-    if (!selectElement) return;
-    this.switchLang(selectElement.value as 'fa' | 'en');
-  }
-
-  switchLang(lang: 'fa' | 'en') {
+  selectLanguage(lang: 'fa' | 'en' | 'ar' | 'de') {
+    this.isLangOpen = false;
     if (this.selectedLang === lang) return;
     this.selectedLang = lang;
     this.applyDirection(lang);
@@ -151,12 +174,14 @@ export class MainLayoutComponent implements OnInit {
   }
 
   private applyDirection(lang: string) {
+    const match = this.languages.find(l => l.code === lang);
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.documentElement.dir = match ? match.dir : 'rtl';
   }
 
   toggleDropdown() {
     this.isMenuOpen = false;
+    this.isLangOpen = false;
     this.open = !this.open;
   }
 

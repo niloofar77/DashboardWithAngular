@@ -1,6 +1,6 @@
 <!-- Mobile overlay backdrop -->
 <div
-  *ngIf="isSidebarOpen"
+  *ngIf="isSidebarOpen()"
   (click)="toggleSidebar()"
   class="fixed inset-0 bg-slate-950/55 backdrop-blur-[3px] z-30 md:hidden transition-opacity duration-200"
   aria-hidden="true"
@@ -9,278 +9,267 @@
 <aside
   id="sidebar"
   aria-label="منوی اصلی"
-  class="fixed md:sticky top-0 bottom-0 start-0 z-40 h-screen flex flex-col bg-[var(--color-surface)] border-e border-[var(--color-border)] shadow-[var(--shadow-md)] md:shadow-none transition-[width,transform] duration-200 ease-out shrink-0 select-none"
+  class="fixed md:sticky top-0 md:top-4 bottom-0 start-0 z-40 w-[264px] h-screen md:h-[calc(100vh-2rem)] md:ms-4 flex flex-col bg-[var(--color-surface)] border-e md:border border-[var(--color-border)] md:rounded-2xl shadow-[var(--shadow-lg)] md:shadow-[var(--shadow-sm)] transition-[width,transform] duration-200 ease-out shrink-0 select-none overflow-hidden"
   [ngClass]="{
-    'w-[260px] translate-x-0': isSidebarOpen,
-    'w-[260px] translate-x-full rtl:translate-x-full ltr:-translate-x-full md:translate-x-0 md:w-[80px]': !isSidebarOpen
+    'translate-x-0': isSidebarOpen(),
+    'translate-x-full rtl:translate-x-full ltr:-translate-x-full md:translate-x-0 md:w-[78px]': !isSidebarOpen()
   }"
 >
   <!-- Brand Header -->
   <div
-    class="h-16 flex items-center justify-between px-3.5 border-b border-[var(--color-border)]/80 shrink-0"
-    [class.justify-center]="!isSidebarOpen"
+    class="h-16 md:h-[63px] flex items-center justify-between px-3.5 border-b border-[var(--color-border)]/80 shrink-0"
+    [class.justify-center]="!isSidebarOpen()"
   >
     <a
       routerLink="/dashboard"
       class="flex items-center gap-3 min-w-0 cursor-pointer group"
-      [class.justify-center]="!isSidebarOpen"
+      [class.justify-center]="!isSidebarOpen()"
     >
+      <!-- Brand Prism Analytics Emblem (Custom Geometric SVG) -->
       <div
-        class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#1E40AF] via-[#2563EB] to-[#3B82F6] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-900/20 ring-1 ring-white/20 transition-transform duration-200 group-hover:scale-[1.03]"
+        class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-[var(--color-on-primary)] flex items-center justify-center shrink-0 shadow-md ring-1 ring-white/20 transition-transform duration-200 group-hover:scale-[1.04]"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" class="w-5.5 h-5.5" aria-hidden="true">
+          <path d="M128 28L214 78V178L128 228L42 178V78L128 28Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" stroke-linejoin="round" />
+          <path d="M84 148L112 120L136 140L174 96" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="174" cy="96" r="14" fill="var(--color-accent)" stroke="currentColor" stroke-width="8" />
         </svg>
-        <span
-          class="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[var(--color-surface)]"
-          aria-hidden="true"
-        ></span>
       </div>
 
-      <div *ngIf="isSidebarOpen" class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <span class="text-sm font-bold text-[var(--color-foreground)] tracking-tight truncate">
-            پنل تحلیل داده
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5 mt-0.5">
-          <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-blue-500/10 text-[var(--color-primary)] dark:text-blue-300">
-            Pro Analytics
-          </span>
-        </div>
+      <div *ngIf="isSidebarOpen()" class="min-w-0">
+        <span class="block text-sm font-bold text-[var(--color-foreground)] tracking-tight truncate">
+          پنل تحلیل داده
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-muted)] mt-0.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]"></span>
+          <span>نسخه سازمانی</span>
+        </span>
       </div>
     </a>
 
-    <!-- Close button (mobile) -->
+    <!-- Mobile Close Button (40x40 touch target) -->
     <button
-      *ngIf="isSidebarOpen"
+      *ngIf="isSidebarOpen()"
       type="button"
       (click)="toggleSidebar()"
       aria-label="بستن منو"
-      class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] transition-colors cursor-pointer"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-[var(--color-text-muted)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] transition-colors duration-150 cursor-pointer"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5" aria-hidden="true">
+        <line x1="200" y1="56" x2="56" y2="200" />
+        <line x1="200" y1="200" x2="56" y2="56" />
       </svg>
     </button>
 
-    <!-- Collapse button (desktop, expanded) -->
+    <!-- Desktop Collapse Button -->
     <button
-      *ngIf="isSidebarOpen"
+      *ngIf="isSidebarOpen()"
       type="button"
       (click)="toggleSidebar()"
       aria-label="جمع کردن منو"
       title="جمع کردن منو"
-      class="hidden md:inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] transition-colors cursor-pointer shrink-0"
+      class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] transition-colors duration-150 cursor-pointer shrink-0"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true">
+        <polyline points="160 48 80 128 160 208" />
       </svg>
     </button>
   </div>
 
   <!-- Navigation Links -->
-  <nav class="flex-1 py-4 px-3 space-y-5 overflow-y-auto overflow-x-visible">
-    <!-- Section 1: Overview -->
+  <nav class="flex-1 py-4 px-2.5 space-y-5 overflow-y-auto">
+    <!-- Section: Overview -->
     <div class="space-y-1">
       <p
-        *ngIf="isSidebarOpen"
-        class="px-2.5 pb-1 text-[11px] font-semibold text-[var(--color-text-muted)]/80 tracking-wider uppercase"
+        *ngIf="isSidebarOpen()"
+        class="px-3 pb-1 text-[11px] font-semibold text-[var(--color-text-muted)]/80 tracking-wider"
       >
         نمای کلی
       </p>
-      <div *ngIf="!isSidebarOpen" class="mx-auto w-6 h-px bg-[var(--color-border)] mb-2"></div>
+      <div *ngIf="!isSidebarOpen()" class="mx-auto w-7 h-px bg-[var(--color-border)] mb-2"></div>
 
+      <!-- Dashboard (Phosphor SquaresFour Duotone) -->
       <a
         routerLink="/dashboard"
-        routerLinkActive="nav-active !bg-[#1E40AF]/10 dark:!bg-[#3B82F6]/15 !text-[#1E40AF] dark:!text-[#93C5FD] ring-1 ring-[#1E40AF]/15 dark:ring-[#3B82F6]/25 font-semibold"
+        routerLinkActive="!bg-[var(--color-primary)]/10 !text-[var(--color-primary)] dark:!text-[var(--color-secondary)] ring-1 ring-[var(--color-primary)]/20 font-semibold"
         [routerLinkActiveOptions]="{ exact: false }"
         #rlaHome="routerLinkActive"
         (click)="selectItem('home')"
-        [attr.title]="!isSidebarOpen ? ('home' | translate) : null"
-        class="group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/70 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
-        [class.justify-center]="!isSidebarOpen"
+        [attr.title]="!isSidebarOpen() ? ('home' | translate) : null"
+        [attr.aria-label]="'home' | translate"
+        class="group relative flex items-center gap-3 min-h-[44px] px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/80 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
+        [class.justify-center]="!isSidebarOpen()"
       >
-        <!-- Active Edge Indicator -->
         <span
-          *ngIf="rlaHome.isActive && isSidebarOpen"
+          *ngIf="rlaHome.isActive && isSidebarOpen()"
           class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-e-full bg-[var(--color-primary)]"
           aria-hidden="true"
         ></span>
 
         <span
-          class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150"
+          class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150"
           [ngClass]="
             rlaHome.isActive
-              ? 'bg-[var(--color-primary)] text-white shadow-sm shadow-blue-900/20'
+              ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm'
               : 'bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)] group-hover:bg-[var(--color-surface)]'
           "
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-5 h-5" aria-hidden="true">
+            <rect x="40" y="40" width="72" height="72" rx="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" stroke-linejoin="round" />
+            <rect x="144" y="40" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" />
+            <rect x="40" y="144" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" />
+            <rect x="144" y="144" width="72" height="72" rx="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" stroke-linejoin="round" />
           </svg>
         </span>
 
-        <span *ngIf="isSidebarOpen" class="truncate flex-1">{{ 'home' | translate }}</span>
+        <span *ngIf="isSidebarOpen()" class="truncate flex-1">{{ 'home' | translate }}</span>
         <span
-          *ngIf="isSidebarOpen && rlaHome.isActive"
-          class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] shrink-0"
+          *ngIf="isSidebarOpen() && rlaHome.isActive"
+          class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0"
           aria-hidden="true"
         ></span>
       </a>
     </div>
 
-    <!-- Section 2: Management & System -->
+    <!-- Section: Management & System -->
     <div class="space-y-1">
       <p
-        *ngIf="isSidebarOpen"
-        class="px-2.5 pb-1 text-[11px] font-semibold text-[var(--color-text-muted)]/80 tracking-wider uppercase"
+        *ngIf="isSidebarOpen()"
+        class="px-3 pb-1 text-[11px] font-semibold text-[var(--color-text-muted)]/80 tracking-wider"
       >
         مدیریت و سیستم
       </p>
-      <div *ngIf="!isSidebarOpen" class="mx-auto w-6 h-px bg-[var(--color-border)] mb-2"></div>
+      <div *ngIf="!isSidebarOpen()" class="mx-auto w-7 h-px bg-[var(--color-border)] mb-2"></div>
 
+      <!-- Users (Phosphor UsersThree Duotone) -->
       <a
         routerLink="/users"
-        routerLinkActive="nav-active !bg-[#1E40AF]/10 dark:!bg-[#3B82F6]/15 !text-[#1E40AF] dark:!text-[#93C5FD] ring-1 ring-[#1E40AF]/15 dark:ring-[#3B82F6]/25 font-semibold"
+        routerLinkActive="!bg-[var(--color-primary)]/10 !text-[var(--color-primary)] dark:!text-[var(--color-secondary)] ring-1 ring-[var(--color-primary)]/20 font-semibold"
         #rlaUsers="routerLinkActive"
         (click)="selectItem('users')"
-        [attr.title]="!isSidebarOpen ? ('users' | translate) : null"
-        class="group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/70 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
-        [class.justify-center]="!isSidebarOpen"
+        [attr.title]="!isSidebarOpen() ? ('users' | translate) : null"
+        [attr.aria-label]="'users' | translate"
+        class="group relative flex items-center gap-3 min-h-[44px] px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/80 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
+        [class.justify-center]="!isSidebarOpen()"
       >
         <span
-          *ngIf="rlaUsers.isActive && isSidebarOpen"
+          *ngIf="rlaUsers.isActive && isSidebarOpen()"
           class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-e-full bg-[var(--color-primary)]"
           aria-hidden="true"
         ></span>
 
         <span
-          class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150"
+          class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150"
           [ngClass]="
             rlaUsers.isActive
-              ? 'bg-[var(--color-primary)] text-white shadow-sm shadow-blue-900/20'
+              ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm'
               : 'bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)] group-hover:bg-[var(--color-surface)]'
           "
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-5 h-5" aria-hidden="true">
+            <circle cx="128" cy="108" r="36" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" />
+            <path d="M68 204a60 60 0 0 1 120 0" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <circle cx="56" cy="120" r="22" fill="none" stroke="currentColor" stroke-width="16" />
+            <path d="M20 192a40 40 0 0 1 48-28" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <circle cx="200" cy="120" r="22" fill="none" stroke="currentColor" stroke-width="16" />
+            <path d="M236 192a40 40 0 0 0-48-28" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
           </svg>
         </span>
 
-        <span *ngIf="isSidebarOpen" class="truncate flex-1">{{ 'users' | translate }}</span>
+        <span *ngIf="isSidebarOpen()" class="truncate flex-1">{{ 'users' | translate }}</span>
         <span
-          *ngIf="isSidebarOpen && rlaUsers.isActive"
-          class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] shrink-0"
+          *ngIf="isSidebarOpen() && rlaUsers.isActive"
+          class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0"
           aria-hidden="true"
         ></span>
       </a>
 
+      <!-- Settings (Phosphor SlidersHorizontal Duotone) -->
       <a
         routerLink="/settings"
-        routerLinkActive="nav-active !bg-[#1E40AF]/10 dark:!bg-[#3B82F6]/15 !text-[#1E40AF] dark:!text-[#93C5FD] ring-1 ring-[#1E40AF]/15 dark:ring-[#3B82F6]/25 font-semibold"
+        routerLinkActive="!bg-[var(--color-primary)]/10 !text-[var(--color-primary)] dark:!text-[var(--color-secondary)] ring-1 ring-[var(--color-primary)]/20 font-semibold"
         #rlaSettings="routerLinkActive"
         (click)="selectItem('settings')"
-        [attr.title]="!isSidebarOpen ? ('settings' | translate) : null"
-        class="group relative flex items-center gap-3 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/70 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
-        [class.justify-center]="!isSidebarOpen"
+        [attr.title]="!isSidebarOpen() ? ('settings' | translate) : null"
+        [attr.aria-label]="'settings' | translate"
+        class="group relative flex items-center gap-3 min-h-[44px] px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)]/80 hover:text-[var(--color-foreground)] transition-all duration-150 cursor-pointer"
+        [class.justify-center]="!isSidebarOpen()"
       >
         <span
-          *ngIf="rlaSettings.isActive && isSidebarOpen"
+          *ngIf="rlaSettings.isActive && isSidebarOpen()"
           class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-e-full bg-[var(--color-primary)]"
           aria-hidden="true"
         ></span>
 
         <span
-          class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150"
+          class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150"
           [ngClass]="
             rlaSettings.isActive
-              ? 'bg-[var(--color-primary)] text-white shadow-sm shadow-blue-900/20'
+              ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm'
               : 'bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)] group-hover:bg-[var(--color-surface)]'
           "
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-5 h-5" aria-hidden="true">
+            <line x1="40" y1="84" x2="148" y2="84" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <line x1="196" y1="84" x2="216" y2="84" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <circle cx="172" cy="84" r="24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" />
+            <line x1="40" y1="172" x2="72" y2="172" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <line x1="120" y1="172" x2="216" y2="172" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            <circle cx="96" cy="172" r="24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" />
           </svg>
         </span>
 
-        <span *ngIf="isSidebarOpen" class="truncate flex-1">{{ 'settings' | translate }}</span>
+        <span *ngIf="isSidebarOpen()" class="truncate flex-1">{{ 'settings' | translate }}</span>
         <span
-          *ngIf="isSidebarOpen && rlaSettings.isActive"
-          class="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] shrink-0"
+          *ngIf="isSidebarOpen() && rlaSettings.isActive"
+          class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0"
           aria-hidden="true"
         ></span>
       </a>
     </div>
   </nav>
 
-  <!-- Live Sync Status Pill (expanded only) -->
-  <div *ngIf="isSidebarOpen" class="px-3 pb-3 shrink-0">
-    <div class="rounded-xl p-3 bg-gradient-to-br from-blue-600/[0.06] to-amber-500/[0.05] dark:from-blue-500/10 dark:to-amber-500/10 border border-[var(--color-border)]">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span class="text-xs font-semibold text-[var(--color-foreground)]">سرویس تحلیل فعال</span>
-        </div>
-        <span class="text-[10px] font-mono text-[var(--color-text-muted)]">v2.4</span>
-      </div>
-      <p class="mt-1 text-[11px] text-[var(--color-text-muted)] leading-relaxed">
-        داده‌های نمودارها به‌صورت لحظه‌ای همگام‌سازی می‌شوند.
-      </p>
-    </div>
-  </div>
-
   <!-- User Profile & Logout Footer -->
   <div class="p-3 border-t border-[var(--color-border)]/80 shrink-0">
     <div
-      *ngIf="isSidebarOpen"
-      class="flex items-center gap-2.5 p-2 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]/70"
+      *ngIf="isSidebarOpen()"
+      class="flex items-center gap-2.5 p-2 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]/80"
     >
-      <div class="relative shrink-0">
-        <img
-          [src]="avatarUrl"
-          alt="تصویر پروفایل"
-          class="w-8 h-8 rounded-lg object-cover ring-1 ring-[var(--color-border)]"
-        />
-        <span
-          class="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[var(--color-surface-subtle)]"
-          aria-hidden="true"
-        ></span>
-      </div>
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-[var(--color-on-primary)] flex items-center justify-center text-xs font-bold shrink-0">
+        {{ (username() || 'ک').charAt(0).toUpperCase() }}
+      </span>
 
       <div class="min-w-0 flex-1">
-        <p class="text-xs font-semibold text-[var(--color-foreground)] truncate">{{ username }}</p>
-        <p class="text-[10px] text-[var(--color-text-muted)] truncate">{{ role || 'مدیر سیستم' }}</p>
+        <p class="text-xs font-semibold text-[var(--color-foreground)] truncate">{{ username() }}</p>
       </div>
 
+      <!-- Phosphor SignOut Duotone -->
       <button
         type="button"
         (click)="logoOut()"
         [attr.title]="'logout' | translate"
         [attr.aria-label]="'logout' | translate"
-        class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-text-muted)] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors duration-150 cursor-pointer shrink-0"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-[var(--color-text-muted)] hover:text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/10 transition-colors duration-150 cursor-pointer shrink-0"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-4.5 h-4.5" aria-hidden="true">
+          <path d="M112 40H56a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h56" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="176 88 216 128 176 168" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="104" y1="128" x2="216" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
     </div>
 
-    <!-- Collapsed footer actions -->
-    <div *ngIf="!isSidebarOpen" class="flex flex-col items-center gap-2">
+    <!-- Collapsed Footer Rail -->
+    <div *ngIf="!isSidebarOpen()" class="flex flex-col items-center gap-2">
       <button
         type="button"
         (click)="toggleSidebar()"
         aria-label="باز کردن منو"
         title="باز کردن منو"
-        class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] transition-colors cursor-pointer"
+        class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] transition-colors duration-150 cursor-pointer"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 ltr:rotate-180" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ltr:rotate-180" aria-hidden="true">
+          <polyline points="160 48 80 128 160 208" />
         </svg>
       </button>
 
@@ -289,10 +278,12 @@
         (click)="logoOut()"
         [attr.title]="'logout' | translate"
         [attr.aria-label]="'logout' | translate"
-        class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors duration-150 cursor-pointer"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/10 transition-colors duration-150 cursor-pointer"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-5 h-5" aria-hidden="true">
+          <path d="M112 40H56a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h56" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="176 88 216 128 176 168" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="104" y1="128" x2="216" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
     </div>

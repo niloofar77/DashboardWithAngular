@@ -1,6 +1,15 @@
 <div class="min-h-screen flex bg-[var(--color-background)] text-[var(--color-foreground)]">
-  <!-- Persistent / Responsive Sidebar -->
+  <!-- Skip Link (Accessibility Priority #1) -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--color-primary)] focus:text-[var(--color-on-primary)] focus:text-xs focus:font-semibold focus:shadow-lg"
+  >
+    رفتن به محتوای اصلی
+  </a>
+
+  <!-- Persistent / Responsive Floating Sidebar -->
   <app-sidebar
+    class="shrink-0"
     [isSidebarOpen]="isSidebarOpen()"
     [username]="username"
     [avatarUrl]="avatarUrl"
@@ -10,9 +19,9 @@
 
   <!-- Main Column -->
   <div class="flex-1 flex flex-col min-w-0">
-    <!-- Sticky Glassmorphic Top Header (64px) -->
+    <!-- Floating Glassmorphic Top Header -->
     <header
-      class="sticky top-0 z-20 h-16 bg-[var(--color-surface)]/85 backdrop-blur-xl border-b border-[var(--color-border)]/80 px-3 sm:px-5 flex items-center justify-between gap-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+      class="sticky top-3 md:top-4 z-20 mx-3 sm:mx-4 mt-3 md:mt-4 h-16 rounded-2xl bg-[var(--color-surface)]/85 backdrop-blur-xl border border-[var(--color-border)] px-3 sm:px-4 flex items-center justify-between gap-2.5 sm:gap-3 shadow-[var(--shadow-sm)]"
     >
       <!-- Start Zone: Sidebar Toggle + Breadcrumb -->
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -21,15 +30,19 @@
           (click)="toggleSidebar()"
           aria-label="تغییر وضعیت منو"
           title="تغییر وضعیت منو"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer shrink-0"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer shrink-0"
         >
-          <!-- Mobile hamburger -->
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5 md:hidden" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          <!-- Phosphor List (Mobile) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:hidden" aria-hidden="true">
+            <line x1="40" y1="68" x2="216" y2="68" />
+            <line x1="40" y1="128" x2="180" y2="128" />
+            <line x1="40" y1="188" x2="216" y2="188" />
           </svg>
-          <!-- Desktop panel icon -->
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5 hidden md:block" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V6.75a1.5 1.5 0 0 1 1.5-1.5Zm5.25 0v13.5" />
+          <!-- Phosphor SidebarSimple Duotone (Desktop) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-5 h-5 hidden md:block" aria-hidden="true">
+            <rect x="32" y="48" width="192" height="160" rx="16" fill="none" stroke="currentColor" stroke-width="16" />
+            <path d="M48 48H96V208H48A16 16 0 0 1 32 192V64A16 16 0 0 1 48 48Z" fill="currentColor" fill-opacity="0.18" />
+            <line x1="96" y1="48" x2="96" y2="208" stroke="currentColor" stroke-width="16" />
           </svg>
         </button>
 
@@ -40,19 +53,18 @@
         </div>
       </div>
 
-      <!-- Center Zone: Quick Navigation Search (Desktop) -->
+      <!-- Center Zone: Quick Navigation Command Bar (Desktop) -->
       <div class="hidden lg:block relative flex-1 max-w-sm mx-2" data-header-search>
         <div class="relative flex items-center">
+          <!-- Phosphor MagnifyingGlass Duotone -->
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.8"
-            stroke="currentColor"
-            class="w-4 h-4 text-[var(--color-text-muted)] absolute start-3 pointer-events-none"
+            viewBox="0 0 256 256"
+            class="w-4.5 h-4.5 text-[var(--color-text-muted)] absolute start-3 pointer-events-none"
             aria-hidden="true"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            <circle cx="112" cy="112" r="72" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="18" />
+            <line x1="165" y1="165" x2="220" y2="220" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
           </svg>
           <input
             #quickSearchInput
@@ -61,9 +73,10 @@
             (focus)="isSearchFocused = true"
             placeholder="جستجوی سریع بخش‌ها..."
             aria-label="جستجوی سریع بخش‌ها"
-            class="w-full h-9 ps-9 pe-14 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs text-[var(--color-foreground)] placeholder:text-[var(--color-text-muted)]/75 focus:bg-[var(--color-surface)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/15 outline-none transition-all duration-150"
+            class="w-full h-10 ps-10 pe-14 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs text-[var(--color-foreground)] placeholder:text-[var(--color-text-muted)]/75 focus:bg-[var(--color-surface)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/15 outline-none transition-all duration-150"
           />
           <kbd
+            dir="ltr"
             class="absolute end-2.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] text-[10px] font-mono text-[var(--color-text-muted)] pointer-events-none"
           >
             ⌘K
@@ -82,7 +95,7 @@
             *ngFor="let item of filteredNavItems"
             type="button"
             (click)="navigateTo(item.route)"
-            class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-start hover:bg-[var(--color-muted)]/80 transition-colors cursor-pointer"
+            class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-start hover:bg-[var(--color-muted)]/80 transition-colors duration-150 cursor-pointer"
           >
             <div class="min-w-0">
               <p class="text-xs font-semibold text-[var(--color-foreground)] truncate">
@@ -90,7 +103,7 @@
               </p>
               <p class="text-[11px] text-[var(--color-text-muted)] truncate">{{ item.descFa }}</p>
             </div>
-            <span class="text-[10px] font-mono text-[var(--color-text-muted)] shrink-0">{{ item.route }}</span>
+            <span dir="ltr" class="text-[10px] font-mono text-[var(--color-text-muted)] shrink-0">{{ item.route }}</span>
           </button>
           <p
             *ngIf="filteredNavItems.length === 0"
@@ -101,59 +114,106 @@
         </div>
       </div>
 
-      <!-- End Zone: Language Segmented Pill + Theme + Notifications + Profile -->
+      <!-- End Zone: 4-Language Dropdown + Theme + Notifications + Profile -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Segmented Language Switcher -->
-        <div
-          role="group"
-          aria-label="انتخاب زبان"
-          class="inline-flex items-center h-9 p-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]"
-        >
+        <!-- 4-Language Dropdown -->
+        <div class="relative" data-header-popover>
           <button
             type="button"
-            (click)="switchLang('fa')"
-            class="h-full px-2.5 rounded-[10px] text-[11px] font-semibold transition-all duration-150 cursor-pointer"
-            [ngClass]="
-              selectedLang === 'fa'
-                ? 'bg-[var(--color-surface)] text-[var(--color-primary)] shadow-sm ring-1 ring-[var(--color-border)]/70'
-                : 'text-[var(--color-text-muted)] hover:text-[var(--color-foreground)]'
-            "
+            (click)="toggleLangMenu()"
+            aria-label="انتخاب زبان"
+            [attr.aria-expanded]="isLangOpen"
+            class="inline-flex items-center gap-1.5 h-10 px-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-foreground)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer"
+            [ngClass]="{ '!border-[var(--color-primary)] !bg-[var(--color-surface)]': isLangOpen }"
           >
-            FA
+            <!-- Phosphor GlobeHemisphereWest Duotone -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-4.5 h-4.5 text-[var(--color-primary)] shrink-0" aria-hidden="true">
+              <circle cx="128" cy="128" r="96" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="16" />
+              <ellipse cx="128" cy="128" rx="44" ry="96" fill="none" stroke="currentColor" stroke-width="16" />
+              <line x1="36" y1="96" x2="220" y2="96" stroke="currentColor" stroke-width="16" />
+              <line x1="36" y1="160" x2="220" y2="160" stroke="currentColor" stroke-width="16" />
+            </svg>
+            <span class="text-xs font-semibold tracking-wide">{{ currentLanguage.short }}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 256 256"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="22"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-3 h-3 text-[var(--color-text-muted)] transition-transform duration-150"
+              [class.rotate-180]="isLangOpen"
+              aria-hidden="true"
+            >
+              <polyline points="208 96 128 176 48 96" />
+            </svg>
           </button>
-          <button
-            type="button"
-            (click)="switchLang('en')"
-            class="h-full px-2.5 rounded-[10px] text-[11px] font-semibold transition-all duration-150 cursor-pointer"
-            [ngClass]="
-              selectedLang === 'en'
-                ? 'bg-[var(--color-surface)] text-[var(--color-primary)] shadow-sm ring-1 ring-[var(--color-border)]/70'
-                : 'text-[var(--color-text-muted)] hover:text-[var(--color-foreground)]'
-            "
+
+          <!-- Language Dropdown Menu -->
+          <div
+            *ngIf="isLangOpen"
+            role="menu"
+            class="absolute end-0 mt-2 w-44 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-lg)] p-1.5 z-50"
           >
-            EN
-          </button>
+            <button
+              *ngFor="let lang of languages"
+              type="button"
+              role="menuitem"
+              (click)="selectLanguage(lang.code)"
+              class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs transition-colors duration-150 cursor-pointer"
+              [ngClass]="
+                selectedLang === lang.code
+                  ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-secondary)] font-semibold'
+                  : 'text-[var(--color-foreground)] hover:bg-[var(--color-muted)]/80 font-medium'
+              "
+            >
+              <span class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[10px] font-mono font-bold text-[var(--color-text-muted)]">
+                  {{ lang.short }}
+                </span>
+                <span>{{ lang.label }}</span>
+              </span>
+              <svg
+                *ngIf="selectedLang === lang.code"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 256 256"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="24"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-3.5 h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <polyline points="40 144 96 200 224 72" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Theme Toggle -->
         <app-theme-toggle></app-theme-toggle>
 
-        <!-- Notifications -->
+        <!-- Notifications (Phosphor BellRinging Duotone) -->
         <div class="relative" data-header-popover>
           <button
             type="button"
             (click)="toggleDropdown()"
             aria-label="اعلان‌ها"
             [attr.aria-expanded]="open"
-            class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer"
+            class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer"
             [ngClass]="{ '!border-[var(--color-primary)] !text-[var(--color-primary)] !bg-[var(--color-surface)]': open }"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-4.5 h-4.5" aria-hidden="true">
+              <path d="M56 104a72 72 0 0 1 144 0c0 35.8 8.3 56.6 14.9 68A8 8 0 0 1 208 184H48a8 8 0 0 1-6.9-12c6.6-11.4 14.9-32.2 14.9-68Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M96 184a32 32 0 0 0 64 0" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M188 28a96 96 0 0 1 36 40" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+              <path d="M68 28a96 96 0 0 0-36 40" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
             </svg>
             <span
               *ngIf="notificationsCount > 0"
-              class="absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 bg-[#D97706] text-white text-[10px] font-bold flex items-center justify-center rounded-full ring-2 ring-[var(--color-surface)] shadow-sm"
+              class="absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 bg-[var(--color-accent)] text-[var(--color-on-primary)] text-[10px] font-bold flex items-center justify-center rounded-full ring-2 ring-[var(--color-surface)] shadow-sm"
             >
               {{ notificationsCount }}
             </span>
@@ -166,46 +226,36 @@
 
         <span class="hidden sm:block h-5 w-px bg-[var(--color-border)] mx-0.5" aria-hidden="true"></span>
 
-        <!-- Profile Menu Trigger -->
+        <!-- Profile Menu Trigger (Clean Single-Border Pill + Brand Initial Avatar) -->
         <div class="relative" data-header-popover>
           <button
             type="button"
             (click)="toggleMenu()"
             aria-label="منوی حساب کاربری"
             [attr.aria-expanded]="isMenuOpen"
-            class="flex items-center gap-2.5 h-10 ps-1.5 pe-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer"
+            class="flex items-center gap-2.5 h-10 ps-1.5 pe-3 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-150 cursor-pointer"
             [ngClass]="{ '!border-[var(--color-primary)] !bg-[var(--color-surface)]': isMenuOpen }"
           >
-            <div class="relative shrink-0">
-              <img
-                [src]="avatarUrl"
-                alt="تصویر پروفایل"
-                class="w-7 h-7 rounded-lg object-cover ring-1 ring-[var(--color-border)]"
-              />
-              <span
-                class="absolute -bottom-0.5 -end-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-[var(--color-surface-subtle)]"
-                aria-hidden="true"
-              ></span>
-            </div>
-            <div class="hidden md:flex flex-col items-start text-start leading-tight max-w-[115px]">
-              <span class="text-xs font-semibold text-[var(--color-foreground)] truncate w-full">
-                {{ username }}
-              </span>
-              <span class="text-[10px] text-[var(--color-text-muted)] truncate w-full">
-                {{ role || 'مدیر سیستم' }}
-              </span>
-            </div>
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-[var(--color-on-primary)] flex items-center justify-center text-xs font-bold leading-none shrink-0">
+              {{ (username || 'ک').charAt(0).toUpperCase() }}
+            </span>
+            <span class="hidden md:inline text-xs font-semibold text-[var(--color-foreground)] truncate max-w-[115px]">
+              {{ username }}
+            </span>
+            <!-- Phosphor CaretDown -->
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 256 256"
               fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
               stroke="currentColor"
+              stroke-width="22"
+              stroke-linecap="round"
+              stroke-linejoin="round"
               class="w-3.5 h-3.5 text-[var(--color-text-muted)] hidden md:block transition-transform duration-150"
               [class.rotate-180]="isMenuOpen"
               aria-hidden="true"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              <polyline points="208 96 128 176 48 96" />
             </svg>
           </button>
 
@@ -222,7 +272,7 @@
     </header>
 
     <!-- Main Page Content -->
-    <main class="flex-1 p-3 sm:p-5 overflow-x-hidden">
+    <main id="main-content" class="flex-1 px-3 sm:px-4 py-4 overflow-x-clip">
       <div class="sm:hidden mb-3">
         <app-breadcrumb></app-breadcrumb>
       </div>

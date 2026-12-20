@@ -25,7 +25,7 @@
   }
 
   <!-- Filter & Action Toolbar -->
-  <div class="dash-card p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <div class="dash-card !overflow-visible p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
     <div class="flex-1 max-w-md">
       <app-search-bar [(ngModel)]="searchQuery" (searchEvent)="onSearchChanged($event)"></app-search-bar>
     </div>

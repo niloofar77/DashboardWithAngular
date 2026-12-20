@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit, input, output } from '@angular/core';
 import { TranslatePipe } from '../../layouts/main/service/translate';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { CommonModule } from '@angular/common';
@@ -13,19 +13,20 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class SidebarComponent implements OnInit {
   constructor(private authService: AuthService, private sideBarService: SidebarService) {}
+
   selectedItem: string = 'home';
+
+  readonly isSidebarOpen = input<boolean>(true);
+  readonly username = input<string>('کاربر');
+  readonly avatarUrl = input<string>('assets/images/avatar2.jpg');
+  readonly role = input<string | null>(null);
+  readonly toggleSidebarEvent = output<void>();
 
   ngOnInit(): void {
     this.sideBarService.selectedItem$.subscribe(item => {
       this.selectedItem = item;
     });
   }
-
-  @Input() isSidebarOpen: boolean = true;
-  @Input() username: string = 'کاربر';
-  @Input() avatarUrl: string = 'assets/images/avatar2.jpg';
-  @Input() role: string | null = null;
-  @Output() toggleSidebarEvent = new EventEmitter<void>();
 
   logoOut() {
     this.authService.logout();
@@ -37,7 +38,7 @@ export class SidebarComponent implements OnInit {
 
   selectItem(item: string) {
     this.sideBarService.setSelectedItem(item);
-    if (window.innerWidth < 768 && this.isSidebarOpen) {
+    if (window.innerWidth < 768 && this.isSidebarOpen()) {
       this.toggleSidebarEvent.emit();
     }
   }

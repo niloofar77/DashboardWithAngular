@@ -1,16 +1,16 @@
 <nav
   *ngIf="totalPages > 1"
   aria-label="صفحه‌بندی"
-  class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-2"
+  class="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 w-full pt-2"
 >
-  <p class="text-xs text-[var(--color-text-muted)] tabular-nums">
+  <p class="text-xs text-[var(--color-text-muted)] tabular-nums justify-self-center sm:justify-self-start">
     صفحه <span class="font-semibold text-[var(--color-foreground)]">{{ currentPage }}</span>
     از <span class="font-semibold text-[var(--color-foreground)]">{{ totalPages }}</span>
     <span class="mx-1.5 text-[var(--color-border)]">|</span>
     مجموع {{ totalItems }} مورد
   </p>
 
-  <ul class="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs">
+  <ul class="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs justify-self-center">
     <!-- Previous Button -->
     <li>
       <button
