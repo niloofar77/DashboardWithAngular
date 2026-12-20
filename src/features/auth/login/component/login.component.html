@@ -1,89 +1,112 @@
+<div class="min-h-screen flex items-center justify-center bg-[var(--color-background)] px-4 py-8 relative overflow-hidden">
+  <!-- Subtle geometric background accent -->
+  <div
+    class="pointer-events-none absolute -top-32 -end-32 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-32 -start-32 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
 
-<div class="min-h-screen flex items-center justify-center 
-    bg-gradient-to-r from-[#89f7fe] via-[#66a6ff] to-[#c7d2fe]">
-        <div class="bg-white bg-opacity-90 backdrop-blur-md rounded-3xl p-6 w-full max-w-md border border-gray-200 shadow-2xl">
-          <div class="flex flex-col justify-center items-center">
-            <img src="assets/images/icons/logo2.png" class="w-20 h-20">
-            <h2 class="text-2xl font-bold text-right text-gray-900 mb-1">ورود</h2>
-          </div>
-    
-          @if (showError()) {  
-
-            <app-modal [typeAlert]=" 'error'" [message]="'رمز عبور یا نام کاربری اشتباه است.'" (closeModalEvent)="closeModal()"></app-modal>
-                }
-            
-            
-      <p class="text-gray-900 mb-4 text-right text-md mt-3">خوش آمدید! لطفا اطلاعات زیر را وارد کنید.</p>
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-3">
-        
-        <div>
-          <label class="block text-black text-sm mb-1 mt-2"> نام کاریری <span class="text-red-500">*</span> </label>
-          <input
-            formControlName="username"
-            type="text"
-            placeholder=" نام کاربری"
-            class="w-full p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
-          />
-          @if (f['username'].touched && f['username'].invalid) {
-            <div class="text-red-500 text-xs mt-0.5">
-              @if (f['username'].errors?.['required']) {
-                <span >این فیلد الزامی است</span>
-              }
-              @if (f['username'].errors?.['minlength']) {
-                <span >شماره تیکت معتبر نیست</span>
-              }
-            </div>
-
-
-          }
-
-        </div>
-  
-
-        <div>
-          <label class="block text-black text-sm mb-1">رمز عبور <span class="text-red-500">*</span></label>
-
-          <div class="relative w-full">
-            <input
-              formControlName="password"
-              [type]="showPassWord() ? 'text' : 'password'"
-              placeholder="رمز عبور"
-              class="w-full p-2.5 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
-            />
-          
-            <img
-              [src]="showPassWord() ? 'assets/images/icons/eye/eye-hide.svg' : 'assets/images/icons/eye/eye.svg'"
-              (click)="changeVisibility()"
-              class="w-5 h-5 absolute right-2 top-1/2 transform -translate-y-1/2 cursor-pointer"
-            />
-          </div>
-          
-
-          @if (f['password'].touched && f['password'].invalid) {
-            <div class="text-red-500 text-xs mt-0.5">
-              @if (f['password'].errors?.['required']) {
-                <span >این فیلد الزامی است</span>
-              }
-              @if (f['password'].errors?.['password']) {
-                <span> رمز عبور معتبر نیست</span>
-              }
-            </div>
-            
-
-
-          }
-        </div>
-        
-        <button
-          type="submit"
-          [disabled]="loginForm.invalid"
-          class="w-full py-2.5 rounded-xl  bg-[#47b2e4]
-          text-white font-semibold shadow hover:bg-[#6eaecc] transition  text-sm mt-4 disabled:opacity-50">
-          ثبت
-        </button>
-  
-      </form>
-   
+  <div class="relative w-full max-w-md bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 shadow-[var(--shadow-lg)]">
+    <!-- Brand Mark -->
+    <div class="flex flex-col items-center text-center mb-6">
+      <div class="w-12 h-12 rounded-xl bg-[#1E40AF] text-white flex items-center justify-center shadow-md mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+        </svg>
+      </div>
+      <h1 class="text-xl font-bold text-[var(--color-foreground)]">ورود به پنل تحلیل</h1>
+      <p class="text-xs text-[var(--color-text-muted)] mt-1">
+        خوش آمدید! لطفا اطلاعات حساب کاربری خود را وارد کنید.
+      </p>
     </div>
+
+    @if (showError()) {
+      <app-modal
+        [typeAlert]="'error'"
+        [message]="'رمز عبور یا نام کاربری اشتباه است.'"
+        (closeModalEvent)="closeModal()"
+      ></app-modal>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <div>
+        <label for="username" class="block text-xs font-semibold text-[var(--color-foreground)] mb-1.5">
+          نام کاربری <span class="text-red-500">*</span>
+        </label>
+        <input
+          id="username"
+          formControlName="username"
+          type="text"
+          autocomplete="username"
+          placeholder="نام کاربری خود را وارد کنید"
+          class="w-full h-11 px-3.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-foreground)] placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E40AF]/25 focus:border-[#1E40AF] transition-colors"
+        />
+        @if (f['username'].touched && f['username'].invalid) {
+          <div class="text-red-600 dark:text-red-400 text-xs mt-1">
+            @if (f['username'].errors?.['required']) {
+              <span>این فیلد الزامی است</span>
+            }
+            @if (f['username'].errors?.['minlength']) {
+              <span>نام کاربری معتبر نیست</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs font-semibold text-[var(--color-foreground)] mb-1.5">
+          رمز عبور <span class="text-red-500">*</span>
+        </label>
+        <div class="relative w-full">
+          <input
+            id="password"
+            formControlName="password"
+            [type]="showPassWord() ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="رمز عبور"
+            class="w-full h-11 ps-3.5 pe-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-foreground)] placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E40AF]/25 focus:border-[#1E40AF] transition-colors"
+          />
+          <button
+            type="button"
+            (click)="changeVisibility()"
+            [attr.aria-label]="showPassWord() ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'"
+            class="absolute end-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-foreground)] transition-colors cursor-pointer"
+          >
+            @if (!showPassWord()) {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4.5 h-4.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        @if (f['password'].touched && f['password'].invalid) {
+          <div class="text-red-600 dark:text-red-400 text-xs mt-1">
+            @if (f['password'].errors?.['required']) {
+              <span>این فیلد الزامی است</span>
+            }
+            @if (f['password'].errors?.['password']) {
+              <span>رمز عبور معتبر نیست</span>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="w-full h-11 rounded-lg bg-[#1E40AF] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-sm transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+      >
+        ورود به داشبورد
+      </button>
+    </form>
   </div>
-  
+</div>

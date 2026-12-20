@@ -1,12 +1,26 @@
-<div class="bg-white shadow-2xl">
-
-    <apx-chart
-    #chart
-    [series]="chartOptions.series"
-    [chart]="chartOptions.chart"
-    [dataLabels]="chartOptions.dataLabels"
-    [plotOptions]="chartOptions.plotOptions"
-    [xaxis]="chartOptions.xaxis"
-  ></apx-chart>
-  
+<div class="dash-card p-4 h-full flex flex-col">
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <div>
+      <h2 class="text-sm font-bold text-[var(--color-foreground)]">عملکرد بر اساس کشور</h2>
+      <p class="text-[11px] text-[var(--color-text-muted)]">رتبه‌بندی ۱۰ بازار برتر</p>
+    </div>
+    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-[#D97706] dark:bg-amber-950/70 dark:text-amber-300">
+      ۱۰ منطقه
+    </span>
   </div>
+
+  <div class="flex-1 min-h-[300px]" dir="ltr">
+    <apx-chart
+      #chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [dataLabels]="chartOptions.dataLabels"
+      [plotOptions]="chartOptions.plotOptions"
+      [xaxis]="chartOptions.xaxis"
+      [yaxis]="chartOptions.yaxis"
+      [grid]="chartOptions.grid"
+      [colors]="chartOptions.colors"
+      [tooltip]="chartOptions.tooltip"
+    ></apx-chart>
+  </div>
+</div>

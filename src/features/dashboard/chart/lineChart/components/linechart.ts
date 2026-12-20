@@ -1,84 +1,119 @@
-import { AfterViewInit, Component, ViewChild } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
-;
+import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import {
   ChartComponent,
   ApexAxisChartSeries,
   ApexChart,
   ApexXAxis,
   ApexDataLabels,
-  ApexTitleSubtitle,
   ApexStroke,
   ApexGrid,
+  ApexFill,
+  ApexTooltip,
   NgApexchartsModule,
   ApexYAxis
-} from "ng-apexcharts";
-import { toPersianNumber } from "../../../../../app/shared/utils/number.utils";
+} from 'ng-apexcharts';
+import { toPersianNumber } from '../../../../../app/shared/utils/number.utils';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;
   chart: ApexChart;
   xaxis: ApexXAxis;
-  yaxis:ApexYAxis;
+  yaxis: ApexYAxis;
   dataLabels: ApexDataLabels;
   grid: ApexGrid;
   stroke: ApexStroke;
-  title: ApexTitleSubtitle;
-  tooltip:ApexTooltip
+  fill: ApexFill;
+  colors: string[];
+  tooltip: ApexTooltip;
 };
 
 @Component({
-  selector: "app-linechart",
-  templateUrl: "./linechart.html",
-  imports:[NgApexchartsModule],
-  styleUrls: ["./linechart.css"]
+  selector: 'app-linechart',
+  templateUrl: './linechart.html',
+  imports: [NgApexchartsModule],
+  styleUrls: ['./linechart.css']
 })
 export class LineChartComponent implements AfterViewInit {
-  @ViewChild("chart") chart!: ChartComponent;
+  @ViewChild('chart') chart!: ChartComponent;
   public chartOptions: ChartOptions;
 
   constructor() {
-    const data = [10, 41, 35, 51, 49, 62, 69, 91, 148];
+    const data = [18, 41, 35, 51, 49, 62, 69, 91, 148, 132, 158, 174];
 
     this.chartOptions = {
       series: [
         {
-          name: "Desktops",
-          data: data 
-        },
+          name: 'فروش ماهانه',
+          data
+        }
       ],
       chart: {
-        height: 350,
-        type: "line",
+        height: 300,
+        type: 'area',
+        toolbar: { show: false },
         zoom: { enabled: false },
+        fontFamily: 'IRANYekanX, sans-serif'
       },
+      colors: ['#1E40AF'],
       dataLabels: {
-        enabled: true,
-        formatter: (val:any) => toPersianNumber(val) 
+        enabled: false
       },
-      stroke: { curve: "straight" },
-      title: { text: "نمودار فروش هر ماه", align: "center" },
+      stroke: {
+        curve: 'smooth',
+        width: 2.5
+      },
+      fill: {
+        type: 'gradient',
+        gradient: {
+          shadeIntensity: 1,
+          opacityFrom: 0.32,
+          opacityTo: 0.04,
+          stops: [0, 95, 100]
+        }
+      },
       grid: {
-        row: { colors: ["#f3f3f3", "transparent"], opacity: 0.5 },
+        borderColor: '#E2E8F0',
+        strokeDashArray: 4,
+        padding: { left: 8, right: 8 }
       },
-    yaxis : {
+      yaxis: {
         labels: {
-          formatter: (val) => toPersianNumber(val) ,
-          style:{
-            colors: ["#5D3FD3"] 
+          formatter: (val) => toPersianNumber(Math.round(val)),
+          style: {
+            colors: ['#64748B'],
+            fontSize: '11px'
           }
-        },
-       
-        
+        }
       },
       tooltip: {
         y: {
-          formatter: (val:any) => toPersianNumber(val) 
+          formatter: (val: any) => `${toPersianNumber(val)} میلیون`
         }
       },
       xaxis: {
-        categories: ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"],
-      },
+        categories: [
+          'فروردین',
+          'اردیبهشت',
+          'خرداد',
+          'تیر',
+          'مرداد',
+          'شهریور',
+          'مهر',
+          'آبان',
+          'آذر',
+          'دی',
+          'بهمن',
+          'اسفند'
+        ],
+        axisBorder: { show: false },
+        axisTicks: { show: false },
+        labels: {
+          style: {
+            colors: '#64748B',
+            fontSize: '11px'
+          }
+        }
+      }
     };
   }
 

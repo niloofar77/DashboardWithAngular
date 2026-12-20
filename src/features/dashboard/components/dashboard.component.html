@@ -1,31 +1,197 @@
-<div class="grid gap-4 mt-4 m-3">
-  @if(role==="Admin"){
-    <p>admin panel</p>
-  }
-  @if(role==="User"){
-    <p>user panel</p>
-
-  }
-
-
-
-<div class="grid grid-cols-3 gap-3 ">
-    <div> 
-      <app-linechart></app-linechart>
+<section class="space-y-4">
+  <!-- Dashboard Header & Filter Toolbar -->
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="space-y-1">
+      <div class="flex items-center flex-wrap gap-2">
+        <h1 class="text-lg sm:text-xl font-bold text-[var(--color-foreground)] tracking-tight">
+          نمای کلی داشبورد
+        </h1>
+        @if (role === 'Admin') {
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-[#1E40AF] dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+            پنل مدیریت
+          </span>
+        }
+        @if (role === 'User') {
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            پنل کاربری
+          </span>
+        }
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          بروزرسانی زنده
+        </span>
+      </div>
+      <p class="text-xs text-[var(--color-text-muted)]">
+        پایش شاخص‌های کلیدی فروش، توزیع منطقه‌ای و تحلیل روند بازار در یک نگاه
+      </p>
     </div>
-    <div >
-    <app-basic></app-basic>
+
+    <!-- Interactive Filter & Primary CTA -->
+    <div class="flex items-center flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="فیلتر بازه زمانی"
+        class="inline-flex items-center p-1 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs"
+      >
+        <button
+          type="button"
+          (click)="setRange('7d')"
+          class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer"
+          [ngClass]="
+            selectedRange === '7d'
+              ? 'bg-[#1E40AF] text-white shadow-xs'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-foreground)]'
+          "
+        >
+          ۷ روز
+        </button>
+        <button
+          type="button"
+          (click)="setRange('30d')"
+          class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer"
+          [ngClass]="
+            selectedRange === '30d'
+              ? 'bg-[#1E40AF] text-white shadow-xs'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-foreground)]'
+          "
+        >
+          ۳۰ روز
+        </button>
+        <button
+          type="button"
+          (click)="setRange('1y')"
+          class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer"
+          [ngClass]="
+            selectedRange === '1y'
+              ? 'bg-[#1E40AF] text-white shadow-xs'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-foreground)]'
+          "
+        >
+          امسال
+        </button>
+      </div>
+
+      <button
+        type="button"
+        (click)="exportSummary()"
+        class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold shadow-xs transition-colors duration-150 cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        <span>خروجی گزارش</span>
+      </button>
     </div>
-    <div >
-      <app-candle></app-candle>
-    </div>
-</div>
-
-
-
-  <div class="grid grid-cols-1 ">
-    <div><app-heatmap></app-heatmap></div>
   </div>
 
+  <!-- Export Toast Feedback -->
+  @if (exportMessage) {
+    <div
+      role="status"
+      class="flex items-center justify-between px-4 py-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-medium"
+    >
+      <span>{{ exportMessage }}</span>
+      <button
+        type="button"
+        (click)="exportMessage = null"
+        aria-label="بستن پیام"
+        class="text-emerald-700 dark:text-emerald-300 hover:opacity-75 cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  }
 
-</div>
+  <!-- KPI Summary Row (4 Dense BI Cards) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+    @for (kpi of kpis; track kpi.id) {
+      <article class="dash-card p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-medium text-[var(--color-text-muted)]">
+            {{ kpi.label }}
+          </span>
+          <div
+            class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+            [ngClass]="{
+              'bg-blue-50 text-[#1E40AF] dark:bg-blue-950/70 dark:text-blue-300': kpi.accent === 'primary',
+              'bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300': kpi.accent === 'secondary',
+              'bg-amber-50 text-[#D97706] dark:bg-amber-950/70 dark:text-amber-300': kpi.accent === 'amber',
+              'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300': kpi.accent === 'emerald'
+            }"
+          >
+            @if (kpi.id === 'revenue') {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+            } @else if (kpi.id === 'users') {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+              </svg>
+            } @else if (kpi.id === 'conversion') {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" />
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+              </svg>
+            }
+          </div>
+        </div>
+
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p class="text-xl sm:text-2xl font-bold text-[var(--color-foreground)] tabular-nums leading-none">
+              {{ kpi.value }}
+            </p>
+            <p class="text-[11px] text-[var(--color-text-muted)] mt-1.5">
+              {{ kpi.subtext }}
+            </p>
+          </div>
+
+          <span
+            class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0"
+            [ngClass]="
+              kpi.trend === 'up'
+                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                : 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+            "
+          >
+            @if (kpi.trend === 'up') {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            }
+            <span dir="ltr">{{ kpi.change }}</span>
+          </span>
+        </div>
+      </article>
+    }
+  </div>
+
+  <!-- Primary Charts Grid (12-Column Data-Dense Layout) -->
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+    <div class="xl:col-span-7 min-w-0">
+      <app-linechart></app-linechart>
+    </div>
+    <div class="xl:col-span-5 min-w-0">
+      <app-basic></app-basic>
+    </div>
+  </div>
+
+  <!-- Secondary Charts Grid -->
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+    <div class="xl:col-span-6 min-w-0">
+      <app-candle></app-candle>
+    </div>
+    <div class="xl:col-span-6 min-w-0">
+      <app-heatmap></app-heatmap>
+    </div>
+  </div>
+</section>

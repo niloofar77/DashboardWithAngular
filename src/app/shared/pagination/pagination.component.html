@@ -1,23 +1,89 @@
-<nav aria-label="Page navigation">
-  <ul class="pagination">
-    
-    <li class="page-item" [class.disabled]="currentPage === 1">
-      <button class="page-link" (click)="previousPage()">&#8249;</button>
+<nav
+  *ngIf="totalPages > 1"
+  aria-label="صفحه‌بندی"
+  class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-2"
+>
+  <p class="text-xs text-[var(--color-text-muted)] tabular-nums">
+    صفحه <span class="font-semibold text-[var(--color-foreground)]">{{ currentPage }}</span>
+    از <span class="font-semibold text-[var(--color-foreground)]">{{ totalPages }}</span>
+    <span class="mx-1.5 text-[var(--color-border)]">|</span>
+    مجموع {{ totalItems }} مورد
+  </p>
+
+  <ul class="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs">
+    <!-- Previous Button -->
+    <li>
+      <button
+        type="button"
+        (click)="previousPage()"
+        [disabled]="currentPage === 1"
+        aria-label="صفحه قبلی"
+        class="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-xs font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+          class="w-3.5 h-3.5 rtl:rotate-180"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+        <span class="hidden sm:inline">قبلی</span>
+      </button>
     </li>
 
-
-    <li class="page-item" *ngFor="let page of pages" [class.active]="page === currentPage">
-      <button class="page-link" *ngIf="page !== '...'; else ellipsisTemplate" (click)="goToPage(page)">
+    <!-- Page Numbers -->
+    <li *ngFor="let page of pages">
+      <button
+        *ngIf="page !== '...'; else ellipsisTemplate"
+        type="button"
+        (click)="goToPage(page)"
+        [attr.aria-current]="page === currentPage ? 'page' : null"
+        class="inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-lg text-xs font-semibold tabular-nums transition-colors duration-150 cursor-pointer"
+        [ngClass]="
+          page === currentPage
+            ? 'bg-[#1E40AF] text-white shadow-xs'
+            : 'text-[var(--color-foreground)] hover:bg-[var(--color-muted)]'
+        "
+      >
         {{ page }}
       </button>
+
       <ng-template #ellipsisTemplate>
-        <span class="page-link">{{ page }}</span>
+        <span
+          aria-hidden="true"
+          class="inline-flex items-center justify-center w-8 h-8 text-xs font-medium text-[var(--color-text-muted)] select-none"
+        >
+          •••
+        </span>
       </ng-template>
     </li>
 
-
-    <li class="page-item" [class.disabled]="currentPage === totalPages">
-      <button class="page-link" (click)="nextPage()">&#8250;</button>
+    <!-- Next Button -->
+    <li>
+      <button
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+        aria-label="صفحه بعدی"
+        class="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-xs font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+      >
+        <span class="hidden sm:inline">بعدی</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+          class="w-3.5 h-3.5 rtl:rotate-180"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
     </li>
   </ul>
 </nav>

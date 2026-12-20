@@ -1,13 +1,32 @@
-<div class="bg-white shadow-2xl">
-
-    <apx-chart
-    #chart
-    [series]="chartOptions.series"
-    [chart]="chartOptions.chart"
-    [xaxis]="chartOptions.xaxis"
-    [title]="chartOptions.title"
-    [tooltip]="chartOptions.tooltip"
-    [stroke]="chartOptions.stroke"
-  ></apx-chart>
-  
+<div class="dash-card p-4 h-full flex flex-col">
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <div>
+      <h2 class="text-sm font-bold text-[var(--color-foreground)]">نمودار شمعی و روند بازار</h2>
+      <p class="text-[11px] text-[var(--color-text-muted)]">تحلیل نوسانات باز، بالا، پایین و بسته</p>
+    </div>
+    <div class="flex items-center gap-2 text-[11px] font-medium">
+      <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+        <span class="w-2 h-2 rounded-xs bg-emerald-500"></span>صعودی
+      </span>
+      <span class="inline-flex items-center gap-1 text-red-600 dark:text-red-400">
+        <span class="w-2 h-2 rounded-xs bg-red-500"></span>نزولی
+      </span>
+    </div>
   </div>
+
+  <div class="flex-1 min-h-[300px]" dir="ltr">
+    <apx-chart
+      #chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [xaxis]="chartOptions.xaxis"
+      [yaxis]="chartOptions.yaxis"
+      [plotOptions]="chartOptions.plotOptions"
+      [grid]="chartOptions.grid"
+      [colors]="chartOptions.colors"
+      [tooltip]="chartOptions.tooltip"
+      [stroke]="chartOptions.stroke"
+      [legend]="chartOptions.legend"
+    ></apx-chart>
+  </div>
+</div>

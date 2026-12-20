@@ -1,17 +1,33 @@
-<nav *ngIf="breadcrumbService.breadcrumbs.length" class="text-sm text-gray-600">
-    <ul class="flex space-x-2">
-      <li *ngFor="let breadcrumb of breadcrumbService.breadcrumbs; let last = last">
-        <a
-          *ngIf="!last; else lastBreadcrumb"
-          [routerLink]="breadcrumb.url"
-          class="hover:underline text-blue-600"
-          >{{ translate( breadcrumb.label) }}</a
-        >
-        <ng-template #lastBreadcrumb>
-          <span class="text-gray-500">{{ translate( breadcrumb.label) }}</span>
-        </ng-template>
-        <span *ngIf="!last">/</span>
-      </li>
-    </ul>
-  </nav>
-  
+<nav *ngIf="breadcrumbService.breadcrumbs.length" aria-label="مسیر صفحه" class="text-xs text-[var(--color-text-muted)]">
+  <ol class="flex items-center flex-wrap gap-1.5">
+    <li
+      *ngFor="let breadcrumb of breadcrumbService.breadcrumbs; let last = last; let first = first"
+      class="inline-flex items-center gap-1.5"
+    >
+      <a
+        *ngIf="!last; else lastBreadcrumb"
+        [routerLink]="breadcrumb.url"
+        class="hover:text-[var(--color-primary)] transition-colors duration-150 cursor-pointer font-medium"
+      >
+        {{ translate(breadcrumb.label) }}
+      </a>
+      <ng-template #lastBreadcrumb>
+        <span class="font-semibold text-[var(--color-foreground)]" aria-current="page">
+          {{ translate(breadcrumb.label) }}
+        </span>
+      </ng-template>
+      <svg
+        *ngIf="!last"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="w-3.5 h-3.5 text-slate-400 rtl:rotate-180"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+      </svg>
+    </li>
+  </ol>
+</nav>

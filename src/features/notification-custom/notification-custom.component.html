@@ -1,25 +1,55 @@
-<div class="w-72 bg-white rounded-lg p-4  z-50" >
-  <div class="flex flex-row  justify-between  align-middle">
-    <h3 class="text-lg font-semibold mb-3">Notifications</h3>
-    <img src="assets/images/icons/cross.svg" class="w-6 h-6">
-
-
+<div
+  class="w-80 max-w-[calc(100vw-2rem)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl shadow-[var(--shadow-lg)] overflow-hidden z-50"
+>
+  <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]">
+    <div class="flex items-center gap-2">
+      <h3 class="text-sm font-bold text-[var(--color-foreground)]">اعلان‌ها</h3>
+      <span
+        class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-blue-100 text-[#1E40AF] dark:bg-blue-950 dark:text-blue-300"
+      >
+        {{ notifications.length }}
+      </span>
+    </div>
+    <button
+      type="button"
+      (click)="closeNotification()"
+      aria-label="بستن اعلان‌ها"
+      class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors cursor-pointer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
   </div>
-    
-    <div *ngIf="loading" class="text-gray-500 text-sm">Loading...</div>
-  
-    <ul class="space-y-3" *ngIf="!loading">
-      <li *ngFor="let n of notifications" class="p-2 border-b-1  border-gray-300  hover:bg-gray-100 ">
-        <div class="flex flex-row justify-center align-middle">
-          <div class="flex rounded-full">
-            <!-- <img src="assets/images/avatar1.jpg" class="w-6 h-6"> -->
-          </div>
 
-          
-          <h4 class="font-medium text-right">{{ n.title }}</h4>
+  <div *ngIf="loading" class="p-4 text-xs text-[var(--color-text-muted)] text-center">
+    در حال بارگذاری...
+  </div>
+
+  <ul class="divide-y divide-[var(--color-border)]" *ngIf="!loading">
+    <li
+      *ngFor="let n of notifications"
+      class="px-4 py-3 hover:bg-[var(--color-surface-subtle)] transition-colors duration-150 cursor-pointer"
+    >
+      <div class="flex items-start gap-2.5">
+        <span
+          class="mt-1.5 w-2 h-2 rounded-full shrink-0"
+          [ngClass]="{
+            'bg-emerald-500': n.type === 'success',
+            'bg-blue-500': n.type === 'info',
+            'bg-amber-500': n.type === 'warning'
+          }"
+          aria-hidden="true"
+        ></span>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-medium text-[var(--color-foreground)] leading-5">
+            {{ n.title }}
+          </p>
+          <span class="text-[11px] text-[var(--color-text-muted)] mt-0.5 block">
+            {{ n.time }}
+          </span>
         </div>
-
-    
-      </li>
-    </ul>
-  </div>
+      </div>
+    </li>
+  </ul>
+</div>
