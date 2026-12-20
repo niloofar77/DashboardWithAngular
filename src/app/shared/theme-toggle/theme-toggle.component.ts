@@ -12,7 +12,7 @@ import { ThemeService } from '../../core/services/theme.service';
       (click)="toggleTheme()"
       [attr.aria-label]="isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'"
       [attr.title]="isDark ? 'حالت روشن' : 'حالت تیره'"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] transition-colors duration-200 cursor-pointer"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-brand)] hover:bg-[var(--color-surface)] transition-all duration-200 cursor-pointer"
     >
       <!-- Moon icon (shown in light mode) -->
       <svg

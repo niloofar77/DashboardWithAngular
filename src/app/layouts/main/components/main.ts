@@ -1,7 +1,8 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, signal } from '@angular/core';
 import { NgApexchartsModule } from 'ng-apexcharts';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { MenuComponent } from '../../../shared/menu/menu.component';
 import { ThemeToggleComponent } from '../../../shared/theme-toggle/theme-toggle.component';
 import { AuthService } from '../../../../features/auth/services/auth.service';
@@ -14,6 +15,13 @@ import { NotificationServiceService } from '../../../../features/notification-cu
 import { NotificationCustomComponent } from '../../../../features/notification-custom/notification-custom.component';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
 
+interface QuickNavItem {
+  labelFa: string;
+  labelEn: string;
+  descFa: string;
+  route: string;
+}
+
 @Component({
   selector: 'app-main-layout',
   templateUrl: './main.html',
@@ -21,6 +29,7 @@ import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
   imports: [
     NgApexchartsModule,
     CommonModule,
+    FormsModule,
     MenuComponent,
     RouterOutlet,
     ThemeToggleComponent,
@@ -30,12 +39,16 @@ import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
   ]
 })
 export class MainLayoutComponent implements OnInit {
+  @ViewChild('quickSearchInput') quickSearchInput?: ElementRef<HTMLInputElement>;
+
   constructor(
     private authService: AuthService,
     public theme: ThemeService,
     private settingsService: SettingsService,
     private langService: TranslationService,
-    private notificationService: NotificationServiceService
+    private notificationService: NotificationServiceService,
+    private router: Router,
+    private elementRef: ElementRef
   ) {}
 
   avatarUrl: string = 'assets/images/avatar2.jpg';
@@ -47,6 +60,26 @@ export class MainLayoutComponent implements OnInit {
   isSidebarOpen = signal(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
   isMenuOpen: boolean = false;
   username: string = '';
+
+  searchQuery: string = '';
+  isSearchFocused: boolean = false;
+
+  readonly quickNavItems: QuickNavItem[] = [
+    { labelFa: 'داشبورد و نمودارها', labelEn: 'Dashboard & Charts', descFa: 'نمای کلی شاخص‌ها و تحلیل‌ها', route: '/dashboard' },
+    { labelFa: 'مدیریت کاربران', labelEn: 'Users Management', descFa: 'لیست، جستجو و مدیریت کاربران', route: '/users' },
+    { labelFa: 'تنظیمات حساب', labelEn: 'Account Settings', descFa: 'ویرایش پروفایل و ترجیحات', route: '/settings' }
+  ];
+
+  get filteredNavItems(): QuickNavItem[] {
+    const q = this.searchQuery.trim().toLowerCase();
+    if (!q) return this.quickNavItems;
+    return this.quickNavItems.filter(
+      item =>
+        item.labelFa.toLowerCase().includes(q) ||
+        item.labelEn.toLowerCase().includes(q) ||
+        item.descFa.toLowerCase().includes(q)
+    );
+  }
 
   ngOnInit(): void {
     this.decodeUsername();
@@ -60,6 +93,33 @@ export class MainLayoutComponent implements OnInit {
     this.selectedLang = savedLang;
     this.applyDirection(savedLang);
     this.langService.load(savedLang).subscribe();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.quickSearchInput?.nativeElement.focus();
+      this.isSearchFocused = true;
+    } else if (event.key === 'Escape') {
+      this.open = false;
+      this.isMenuOpen = false;
+      this.isSearchFocused = false;
+      this.quickSearchInput?.nativeElement.blur();
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (!target.closest('[data-header-popover]')) {
+      this.open = false;
+      this.isMenuOpen = false;
+    }
+    if (!target.closest('[data-header-search]')) {
+      this.isSearchFocused = false;
+    }
   }
 
   toggleSidebar() {
@@ -80,7 +140,11 @@ export class MainLayoutComponent implements OnInit {
   changeLang(event: Event) {
     const selectElement = event.target as HTMLSelectElement | null;
     if (!selectElement) return;
-    const lang = selectElement.value;
+    this.switchLang(selectElement.value as 'fa' | 'en');
+  }
+
+  switchLang(lang: 'fa' | 'en') {
+    if (this.selectedLang === lang) return;
     this.selectedLang = lang;
     this.applyDirection(lang);
     this.langService.load(lang).subscribe();
@@ -94,5 +158,12 @@ export class MainLayoutComponent implements OnInit {
   toggleDropdown() {
     this.isMenuOpen = false;
     this.open = !this.open;
+  }
+
+  navigateTo(route: string) {
+    this.router.navigate([route]);
+    this.searchQuery = '';
+    this.isSearchFocused = false;
+    this.quickSearchInput?.nativeElement.blur();
   }
 }

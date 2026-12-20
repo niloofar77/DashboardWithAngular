@@ -22,6 +22,9 @@ export class SidebarComponent implements OnInit {
   }
 
   @Input() isSidebarOpen: boolean = true;
+  @Input() username: string = 'کاربر';
+  @Input() avatarUrl: string = 'assets/images/avatar2.jpg';
+  @Input() role: string | null = null;
   @Output() toggleSidebarEvent = new EventEmitter<void>();
 
   logoOut() {
